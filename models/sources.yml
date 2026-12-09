@@ -1,0 +1,7 @@
+version: 2
+
+sources:
+    - name: btc
+      schema: btc_schema
+      tables:
+        - name: btc

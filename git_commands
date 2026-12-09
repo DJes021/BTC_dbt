@@ -1,0 +1,12 @@
+.venv
+
+-- Activar entorno virtual dbt312.venv
+source ~/Documents/Env_Dev/dbt312.venv/bin/activate
+
+
+.git
+
+-- add the url for the BTC repo on github
+git remote add origins https://github.com/DJes021/BTC_dbt.git
+
+/Users/david/Documents/Env_Dev/dbt312.venv/bin/python
