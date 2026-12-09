@@ -10,3 +10,53 @@ source ~/Documents/Env_Dev/dbt312.venv/bin/activate
 git remote add origins https://github.com/DJes021/BTC_dbt.git
 
 /Users/david/Documents/Env_Dev/dbt312.venv/bin/python
+
+
+-- Status git branch
+
+git status
+
+-- update branch ( . indicate all of the undone changes)
+
+git add .
+
+-- Commit & push 
+
+git commit -m "Whale alert production"
+git push
+
+--------------------------------------------
+-- Creacion del entorno PROD en Snowflake --
+
+-- Agregar el perfil 'prod' al archivo profiles.yml
+
+    prod:
+      account: QDFTTNU-XR05981
+      authenticator: OAUTH_AUTHORIZATION_CODE
+      database: BTC
+      role: ACCOUNTADMIN
+      schema: DBT_DAVID
+      threads: 1
+      type: snowflake
+      user: davpenmun
+      warehouse: COMPUTE_WH
+
+-- Agregar seed ( BTC_USD_MAX ) al entorno prod.
+
+dbt seed --target prod
+
+
+-- Agregamos en profiles.yml el perfil dev2 
+
+dev2:
+      account: QDFTTNU-XR05981
+      authenticator: OAUTH_AUTHORIZATION_CODE
+      database: BTC
+      role: ACCOUNTADMIN
+      schema: PROD
+      threads: 1
+      type: snowflake
+      user: davpenmun
+      warehouse: COMPUTE_WH
+ target: dev2
+ 

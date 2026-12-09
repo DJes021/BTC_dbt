@@ -1,0 +1,33 @@
+BTC:
+  outputs:
+    dev:
+      account: QDFTTNU-XR05981
+      authenticator: OAUTH_AUTHORIZATION_CODE
+      database: BTC
+      role: ACCOUNTADMIN
+      schema: DBT_DAVID
+      threads: 1
+      type: snowflake
+      user: davpenmun
+      warehouse: COMPUTE_WH
+    dev2:
+      account: QDFTTNU-XR05981
+      authenticator: OAUTH_AUTHORIZATION_CODE
+      database: BTC
+      role: ACCOUNTADMIN
+      schema: PROD
+      threads: 1
+      type: snowflake
+      user: davpenmun
+      warehouse: COMPUTE_WH
+    prod:
+      account: QDFTTNU-XR05981
+      authenticator: OAUTH_AUTHORIZATION_CODE
+      database: BTC
+      role: ACCOUNTADMIN
+      schema: PROD
+      threads: 1
+      type: snowflake
+      user: davpenmun
+      warehouse: COMPUTE_WH  
+  target: dev2
